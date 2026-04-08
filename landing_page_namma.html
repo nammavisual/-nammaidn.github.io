@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kelas Produk Digital dari 0 | namma.idn</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600&display=swap');
+:root {
+  --g1: #1A3328;
+  --g2: #2D5A3D;
+  --g3: #4A8C5C;
+  --cream: #FAF6EF;
+  --cream2: #F0E9DC;
+  --gold: #C9943A;
+  --gold-l: #F5D89A;
+  --text: #1A1A1A;
+  --text2: #555;
+  --text3: #888;
+  --white: #fff;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--text);overflow-x:hidden}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(26,51,40,0.95);backdrop-filter:blur(10px);padding:14px 24px;display:flex;align-items:center;justify-content:space-between}
+.nav-brand{font-family:'Playfair Display',serif;font-size:20px;color:white;letter-spacing:0.02em}
+.nav-cta{background:var(--gold);color:white;padding:8px 20px;border-radius:8px;font-size:13px;font-weight:600;text-decoration:none;transition:opacity .2s}
+.nav-cta:hover{opacity:.85}
+
+/* HERO */
+.hero{min-height:100vh;background:var(--g1);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:120px 24px 80px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;width:600px;height:600px;border-radius:50%;border:80px solid rgba(201,148,58,0.08);top:-200px;right:-200px;pointer-events:none}
+.hero::after{content:'';position:absolute;width:400px;height:400px;border-radius:50%;border:60px solid rgba(255,255,255,0.04);bottom:-150px;left:-150px;pointer-events:none}
+.hero-tag{display:inline-block;background:rgba(201,148,58,0.2);border:1px solid rgba(201,148,58,0.4);color:var(--gold-l);font-size:11px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;padding:6px 16px;border-radius:20px;margin-bottom:28px;animation:fadeUp .8s ease both}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(42px,7vw,72px);color:white;line-height:1.08;margin-bottom:20px;max-width:800px;animation:fadeUp .8s .1s ease both}
+.hero h1 em{color:var(--gold-l);font-style:normal}
+.hero-sub{font-size:clamp(16px,2vw,19px);color:rgba(255,255,255,0.7);max-width:560px;line-height:1.7;margin-bottom:40px;animation:fadeUp .8s .2s ease both}
+.hero-prices{display:flex;align-items:center;justify-content:center;gap:16px;margin-bottom:36px;animation:fadeUp .8s .3s ease both}
+.price-old{font-size:18px;color:rgba(255,255,255,0.4);text-decoration:line-through}
+.price-new{font-family:'Playfair Display',serif;font-size:42px;color:var(--gold-l);font-weight:700}
+.price-label{font-size:13px;color:rgba(255,255,255,0.5)}
+.hero-cta{display:inline-block;background:var(--gold);color:white;padding:18px 40px;border-radius:12px;font-size:17px;font-weight:700;text-decoration:none;transition:all .2s;animation:fadeUp .8s .4s ease both;position:relative;overflow:hidden}
+.hero-cta::after{content:'';position:absolute;inset:0;background:rgba(255,255,255,0.15);opacity:0;transition:opacity .2s}
+.hero-cta:hover::after{opacity:1}
+.hero-sub2{font-size:13px;color:rgba(255,255,255,0.4);margin-top:16px;animation:fadeUp .8s .5s ease both}
+.hero-voucher{background:rgba(201,148,58,0.15);border:1px dashed rgba(201,148,58,0.5);border-radius:12px;padding:14px 24px;margin-top:20px;animation:fadeUp .8s .6s ease both}
+.hero-voucher p{font-size:13px;color:rgba(255,255,255,0.8);line-height:1.6}
+.hero-voucher strong{color:var(--gold-l);font-size:18px;letter-spacing:0.08em}
+
+/* PAIN SECTION */
+.pain{padding:80px 24px;background:white}
+.container{max-width:780px;margin:0 auto}
+.section-tag{font-size:11px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--g3);margin-bottom:12px}
+.section-title{font-family:'Playfair Display',serif;font-size:clamp(30px,4vw,42px);color:var(--g1);line-height:1.2;margin-bottom:16px}
+.section-sub{font-size:16px;color:var(--text2);line-height:1.8;margin-bottom:48px}
+.pain-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.pain-card{background:var(--cream);border-radius:16px;padding:24px;border:1px solid rgba(0,0,0,0.06)}
+.pain-emoji{font-size:32px;margin-bottom:12px;display:block}
+.pain-title{font-size:15px;font-weight:600;color:var(--g1);margin-bottom:6px}
+.pain-text{font-size:13px;color:var(--text2);line-height:1.7}
+
+/* SOLUTION */
+.solution{padding:80px 24px;background:var(--g1);color:white;text-align:center}
+.solution .section-tag{color:var(--gold-l)}
+.solution .section-title{color:white}
+.solution .section-sub{color:rgba(255,255,255,0.65)}
+.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:48px;max-width:600px;margin-left:auto;margin-right:auto}
+.stat-item{text-align:center}
+.stat-num{font-family:'Playfair Display',serif;font-size:48px;color:var(--gold-l);display:block;line-height:1}
+.stat-label{font-size:13px;color:rgba(255,255,255,0.6);margin-top:6px}
+
+/* FOR WHOM */
+.forwhom{padding:80px 24px;background:var(--cream2)}
+.fw-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-top:40px}
+.fw-card{background:white;border-radius:20px;padding:28px 24px;text-align:center;border:1px solid rgba(0,0,0,0.06);transition:transform .2s}
+.fw-card:hover{transform:translateY(-4px)}
+.fw-icon{font-size:40px;margin-bottom:14px;display:block}
+.fw-title{font-size:16px;font-weight:600;color:var(--g1);margin-bottom:8px}
+.fw-text{font-size:13px;color:var(--text2);line-height:1.7}
+
+/* WHAT YOU GET */
+.whatget{padding:80px 24px;background:white}
+.module-list{display:flex;flex-direction:column;gap:16px;margin-top:40px}
+.module-item{display:flex;gap:20px;background:var(--cream);border-radius:16px;padding:24px;border:1px solid rgba(0,0,0,0.06)}
+.module-num{width:44px;height:44px;border-radius:12px;background:var(--g1);color:white;font-family:'Playfair Display',serif;font-size:20px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.module-body{flex:1}
+.module-name{font-size:16px;font-weight:600;color:var(--g1);margin-bottom:6px}
+.module-desc{font-size:13px;color:var(--text2);line-height:1.7}
+.module-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.mtag{background:var(--g1);color:white;font-size:11px;padding:3px 9px;border-radius:20px}
+
+/* BONUS */
+.bonus-sec{padding:80px 24px;background:var(--g1)}
+.bonus-sec .section-title{color:white}
+.bonus-sec .section-tag{color:var(--gold-l)}
+.bonus-sec .section-sub{color:rgba(255,255,255,0.65)}
+.bonus-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:40px}
+.bonus-item{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:14px;padding:20px;display:flex;gap:14px}
+.bonus-icon{font-size:24px;flex-shrink:0}
+.bonus-name{font-size:14px;font-weight:600;color:white;margin-bottom:4px}
+.bonus-desc{font-size:12px;color:rgba(255,255,255,0.55);line-height:1.6}
+
+/* COMMUNITY */
+.community{padding:80px 24px;background:var(--cream2)}
+.community-box{background:white;border-radius:24px;padding:40px;border:1px solid rgba(0,0,0,0.08);display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.community-text .section-title{font-size:clamp(24px,3vw,34px)}
+.community-text p{font-size:14px;color:var(--text2);line-height:1.8;margin-bottom:16px}
+.comm-features{display:flex;flex-direction:column;gap:10px}
+.comm-feat{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--text2)}
+.comm-dot{width:8px;height:8px;border-radius:50%;background:var(--g3);flex-shrink:0}
+.community-right{background:var(--g1);border-radius:16px;padding:28px;text-align:center}
+.discord-slots{margin-bottom:20px}
+.slot-label{font-size:12px;color:rgba(255,255,255,0.5);margin-bottom:8px}
+.slot-num{font-family:'Playfair Display',serif;font-size:52px;color:var(--gold-l)}
+.slot-sub{font-size:12px;color:rgba(255,255,255,0.4)}
+.booking-badge{background:rgba(201,148,58,0.15);border:1px solid rgba(201,148,58,0.3);border-radius:10px;padding:12px 16px;font-size:13px;color:var(--gold-l);line-height:1.5}
+
+/* PRICING */
+.pricing{padding:80px 24px;background:white;text-align:center}
+.price-card{background:var(--g1);border-radius:24px;padding:48px 40px;max-width:500px;margin:40px auto 0;position:relative;overflow:hidden}
+.price-card::before{content:'';position:absolute;top:-80px;right:-80px;width:200px;height:200px;border-radius:50%;border:40px solid rgba(201,148,58,0.1)}
+.price-badge{background:var(--gold);color:white;font-size:11px;font-weight:700;padding:6px 14px;border-radius:20px;text-transform:uppercase;letter-spacing:0.08em;display:inline-block;margin-bottom:20px}
+.price-main{font-family:'Playfair Display',serif;font-size:64px;color:white;line-height:1;margin-bottom:4px}
+.price-period{font-size:14px;color:rgba(255,255,255,0.5);margin-bottom:28px}
+.price-features{display:flex;flex-direction:column;gap:12px;margin-bottom:32px;text-align:left}
+.pf-item{display:flex;align-items:center;gap:12px;font-size:14px;color:rgba(255,255,255,0.8)}
+.pf-check{width:20px;height:20px;border-radius:50%;background:var(--g3);display:flex;align-items:center;justify-content:center;font-size:11px;color:white;flex-shrink:0}
+.price-cta{display:block;background:var(--gold);color:white;padding:16px;border-radius:12px;font-size:17px;font-weight:700;text-decoration:none;transition:opacity .2s}
+.price-cta:hover{opacity:.85}
+.price-note{font-size:12px;color:rgba(255,255,255,0.35);margin-top:14px}
+
+/* VOUCHER SECTION */
+.voucher-sec{padding:60px 24px;background:var(--cream2)}
+.voucher-box{background:white;border-radius:24px;padding:40px;border:2px dashed rgba(201,148,58,0.4);max-width:600px;margin:0 auto;text-align:center}
+.voucher-emoji{font-size:48px;margin-bottom:16px;display:block}
+.voucher-title{font-family:'Playfair Display',serif;font-size:32px;color:var(--g1);margin-bottom:12px}
+.voucher-desc{font-size:15px;color:var(--text2);line-height:1.7;margin-bottom:24px}
+.voucher-code-wrap{background:var(--g1);border-radius:12px;padding:20px;margin-bottom:24px}
+.voucher-code-label{font-size:11px;color:rgba(255,255,255,0.5);margin-bottom:6px}
+.voucher-code{font-family:monospace;font-size:32px;font-weight:700;color:var(--gold-l);letter-spacing:0.1em}
+.voucher-steps{display:flex;flex-direction:column;gap:10px;text-align:left}
+.vs-item{display:flex;gap:12px;align-items:flex-start;font-size:14px;color:var(--text2)}
+.vs-num{width:22px;height:22px;border-radius:50%;background:var(--g1);color:white;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+
+/* FAQ */
+.faq{padding:80px 24px;background:white}
+.faq-list{margin-top:40px;display:flex;flex-direction:column;gap:12px}
+.faq-item{border:1px solid rgba(0,0,0,0.08);border-radius:14px;overflow:hidden}
+.faq-q{padding:18px 22px;font-size:15px;font-weight:600;color:var(--g1);cursor:pointer;display:flex;justify-content:space-between;align-items:center}
+.faq-q::after{content:'+';font-size:20px;color:var(--g3);font-weight:300;transition:transform .2s}
+.faq-item.open .faq-q::after{transform:rotate(45deg)}
+.faq-a{padding:0 22px;font-size:14px;color:var(--text2);line-height:1.8;max-height:0;overflow:hidden;transition:all .3s ease}
+.faq-item.open .faq-a{padding:0 22px 18px;max-height:200px}
+
+/* FINAL CTA */
+.final-cta{padding:100px 24px;background:var(--g1);text-align:center;position:relative;overflow:hidden}
+.final-cta::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%, rgba(201,148,58,0.12) 0%, transparent 70%);pointer-events:none}
+.final-cta h2{font-family:'Playfair Display',serif;font-size:clamp(32px,5vw,52px);color:white;margin-bottom:16px;position:relative}
+.final-cta h2 em{color:var(--gold-l);font-style:normal}
+.final-cta p{font-size:16px;color:rgba(255,255,255,0.65);margin-bottom:40px;max-width:480px;margin-left:auto;margin-right:auto;line-height:1.7;position:relative}
+.final-btn{display:inline-block;background:var(--gold);color:white;padding:20px 48px;border-radius:14px;font-size:18px;font-weight:700;text-decoration:none;transition:all .2s;position:relative}
+.final-btn:hover{transform:translateY(-2px)}
+.final-sub{font-size:13px;color:rgba(255,255,255,0.35);margin-top:16px}
+
+/* FOOTER */
+footer{background:#111;padding:32px 24px;text-align:center}
+footer p{font-size:13px;color:rgba(255,255,255,0.3);line-height:1.8}
+footer a{color:rgba(255,255,255,0.5);text-decoration:none}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+
+@media(max-width:600px){
+  .pain-grid,.fw-grid,.bonus-grid,.community-box{grid-template-columns:1fr}
+  .stats-grid{grid-template-columns:1fr}
+  .community-box{padding:28px 24px}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-brand">namma.idn</div>
+  <a href="#daftar" class="nav-cta">Daftar Sekarang →</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-tag">Kelas Eksklusif · Terbatas 10 Slot Gratis</div>
+  <h1>Income dari Produk Digital<br><em>Mulai dari Nol.</em></h1>
+  <p class="hero-sub">Untuk IRT, karyawan, dan kreator yang mau punya income sendiri — tanpa modal besar, tanpa keahlian khusus, tanpa harus viral dulu.</p>
+  <div class="hero-prices">
+    <div>
+      <div class="price-old">Rp 499.000</div>
+      <div class="price-new">Rp 299.000</div>
+      <div class="price-label">Harga peluncuran</div>
+    </div>
+  </div>
+  <a href="#daftar" class="hero-cta">Iya, Saya Mau Mulai Sekarang →</a>
+  <p class="hero-sub2">Akses seumur hidup · Termasuk konsultasi privat · Komunitas aktif</p>
+  <div class="hero-voucher">
+    <p>🎁 10 orang pertama bisa akses <strong>GRATIS</strong> dengan voucher<br>DM "@namma.idn" dengan kata <strong>KELAS GRATIS</strong> sebelum kehabisan</p>
+  </div>
+</section>
+
+<!-- PAIN -->
+<section class="pain">
+  <div class="container">
+    <div class="section-tag">Masalah yang kamu hadapi</div>
+    <h2 class="section-title">Bukan Salahmu Kalau Belum Berhasil</h2>
+    <p class="section-sub">Banyak yang sudah coba berbagai cara tapi masih stuck di tempat. Masalahnya bukan kemampuanmu — tapi belum ketemu sistem yang tepat.</p>
+    <div class="pain-grid">
+      <div class="pain-card">
+        <span class="pain-emoji">😔</span>
+        <div class="pain-title">Gaji tidak pernah cukup sampai akhir bulan</div>
+        <div class="pain-text">Sudah hemat, tapi tetap saja ada yang kurang. Butuh income tambahan tapi tidak tahu mulai dari mana.</div>
+      </div>
+      <div class="pain-card">
+        <span class="pain-emoji">🤯</span>
+        <div class="pain-title">Banyak info di internet tapi bikin makin bingung</div>
+        <div class="pain-text">Satu artikel bilang A, artikel lain bilang B. Tidak ada yang kasih panduan jelas dari nol sampai beneran menghasilkan.</div>
+      </div>
+      <div class="pain-card">
+        <span class="pain-emoji">😤</span>
+        <div class="pain-title">Sudah coba tapi belum ada hasilnya</div>
+        <div class="pain-text">Sudah buat konten, sudah upload produk, tapi penjualan masih nol. Mulai meragukan apakah ini memang bisa berhasil.</div>
+      </div>
+      <div class="pain-card">
+        <span class="pain-emoji">⏰</span>
+        <div class="pain-title">Tidak punya banyak waktu untuk belajar</div>
+        <div class="pain-text">Antara kerja, urus rumah, dan anak — tidak ada waktu untuk duduk berjam-jam di depan laptop belajar dari nol.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOLUTION -->
+<section class="solution">
+  <div class="container">
+    <div class="section-tag">Solusinya ada</div>
+    <h2 class="section-title">Produk Digital adalah Jawabannya</h2>
+    <p class="section-sub">Dibuat sekali, dijual berkali-kali. Dikerjakan dari HP, dari rumah, di sela-sela waktu. Tidak perlu modal besar, tidak perlu keahlian teknis tinggi.</p>
+    <div class="stats-grid">
+      <div class="stat-item">
+        <span class="stat-num">2x</span>
+        <div class="stat-label">Income bisa berlipat dengan sistem yang tepat</div>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">7</span>
+        <div class="stat-label">Hari untuk buat dan jual produk pertama</div>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">Rp 0</span>
+        <div class="stat-label">Modal yang dibutuhkan untuk memulai</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOR WHOM -->
+<section class="forwhom">
+  <div class="container">
+    <div class="section-tag" style="text-align:center">Kelas ini untuk siapa</div>
+    <h2 class="section-title" style="text-align:center">Cocok Banget untuk Kamu Kalau...</h2>
+    <div class="fw-grid">
+      <div class="fw-card">
+        <span class="fw-icon">🏠</span>
+        <div class="fw-title">Ibu Rumah Tangga</div>
+        <div class="fw-text">Yang ingin produktif dan punya income sendiri tanpa harus keluar rumah atau meninggalkan keluarga.</div>
+      </div>
+      <div class="fw-card">
+        <span class="fw-icon">💼</span>
+        <div class="fw-title">Karyawan</div>
+        <div class="fw-text">Yang butuh income tambahan di luar gaji, bisa dikerjakan di sela-sela waktu kerja dan weekend.</div>
+      </div>
+      <div class="fw-card">
+        <span class="fw-icon">📱</span>
+        <div class="fw-title">Kreator Konten</div>
+        <div class="fw-text">Yang sudah punya audiens tapi belum tahu cara monetisasi konten dan mengubah followers jadi income.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT YOU GET -->
+<section class="whatget">
+  <div class="container">
+    <div class="section-tag">Isi kelas</div>
+    <h2 class="section-title">Yang Kamu Dapatkan di Kelas Ini</h2>
+    <p class="section-sub">5 modul komprehensif + bonus + akses komunitas + konsultasi privat. Semua yang kamu butuhkan dari nol sampai income pertama.</p>
+    <div class="module-list">
+      <div class="module-item">
+        <div class="module-num">1</div>
+        <div class="module-body">
+          <div class="module-name">Mindset & Fondasi — Kenapa Harus Mulai Sekarang</div>
+          <div class="module-desc">Pahami peluang produk digital, kenapa ini cocok untukmu, dan 5 kesalahan fatal yang wajib dihindari sejak hari pertama.</div>
+          <div class="module-tags"><span class="mtag">Mindset</span><span class="mtag">Peluang</span><span class="mtag">Strategi</span></div>
+        </div>
+      </div>
+      <div class="module-item">
+        <div class="module-num">2</div>
+        <div class="module-body">
+          <div class="module-name">Setup Akun & Tools — Persiapan Lengkap</div>
+          <div class="module-desc">Step by step setup semua akun yang dibutuhkan: Canva, ChatGPT, Lynk.id, Meta Ads, dan Discord. Panduan visual, tidak ada yang terlewat.</div>
+          <div class="module-tags"><span class="mtag">Canva</span><span class="mtag">ChatGPT</span><span class="mtag">Lynk</span><span class="mtag">Meta Ads</span></div>
+        </div>
+      </div>
+      <div class="module-item">
+        <div class="module-num">3</div>
+        <div class="module-body">
+          <div class="module-name">Riset Produk & Niche — Cara Tahu Produk Bakal Laku</div>
+          <div class="module-desc">Framework riset produk winning, tabel niche high retention, dan cara validasi ide sebelum buat — agar tidak buang waktu membuat produk yang tidak ada yang beli.</div>
+          <div class="module-tags"><span class="mtag">Riset</span><span class="mtag">Validasi</span><span class="mtag">Niche</span></div>
+        </div>
+      </div>
+      <div class="module-item">
+        <div class="module-num">4</div>
+        <div class="module-body">
+          <div class="module-name">Buat, Upload & Jual — Dari Ide ke Income</div>
+          <div class="module-desc">Tutorial step by step buat produk digital dalam 3–7 hari, cara upload ke Lynk, menulis deskripsi yang menjual, dan setup pembayaran otomatis.</div>
+          <div class="module-tags"><span class="mtag">Produksi</span><span class="mtag">Lynk Setup</span><span class="mtag">Copywriting</span></div>
+        </div>
+      </div>
+      <div class="module-item">
+        <div class="module-num">5</div>
+        <div class="module-body">
+          <div class="module-name">Meta Ads untuk ROAS Tinggi — Iklan yang Menghasilkan</div>
+          <div class="module-desc">Cara setup Meta Ads dari nol, targeting yang tepat, A/B test creative, dan cara baca metrik untuk scale budget dengan aman.</div>
+          <div class="module-tags"><span class="mtag">Meta Ads</span><span class="mtag">ROAS</span><span class="mtag">Scaling</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BONUS -->
+<section class="bonus-sec">
+  <div class="container">
+    <div class="section-tag">Bonus eksklusif</div>
+    <h2 class="section-title">Plus 6 Bonus yang Langsung Bisa Dipakai</h2>
+    <p class="section-sub">Semua bonus ini sudah siap pakai — bukan teori, langsung praktek.</p>
+    <div class="bonus-grid">
+      <div class="bonus-item">
+        <div class="bonus-icon">🔥</div>
+        <div><div class="bonus-name">10 Hook Template Viral</div><div class="bonus-desc">Template hook yang terbukti tinggi engagement — tinggal ganti topik</div></div>
+      </div>
+      <div class="bonus-item">
+        <div class="bonus-icon">✍️</div>
+        <div><div class="bonus-name">20 Caption Template High Engagement</div><div class="bonus-desc">Caption siap pakai untuk 20 jenis konten berbeda</div></div>
+      </div>
+      <div class="bonus-item">
+        <div class="bonus-icon">📋</div>
+        <div><div class="bonus-name">30 Grup Facebook untuk Promosi</div><div class="bonus-desc">List grup aktif + tips cara posting agar tidak kena banned</div></div>
+      </div>
+      <div class="bonus-item">
+        <div class="bonus-icon">🤖</div>
+        <div><div class="bonus-name">50+ Prompt ChatGPT Master Pack</div><div class="bonus-desc">Prompt yang sudah dioptimasi untuk buat outline, caption, dan deskripsi produk</div></div>
+      </div>
+      <div class="bonus-item">
+        <div class="bonus-icon">💬</div>
+        <div><div class="bonus-name">Template DM & Follow-Up</div><div class="bonus-desc">Script untuk minta testimoni, follow-up pembeli, dan konversi calon pembeli</div></div>
+      </div>
+      <div class="bonus-item">
+        <div class="bonus-icon">✅</div>
+        <div><div class="bonus-name">Checklist 0 → Launch 7 Hari</div><div class="bonus-desc">Master checklist dari nol sampai produk live dan terjual pertama</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMMUNITY -->
+<section class="community">
+  <div class="container">
+    <div class="community-box">
+      <div class="community-text">
+        <div class="section-tag">Komunitas & konsultasi</div>
+        <h2 class="section-title">Kamu Tidak Berjalan Sendirian</h2>
+        <p>Setiap peserta kelas mendapat akses ke Discord namma.idn Community — tempat belajar, diskusi, dan dapat feedback langsung.</p>
+        <div class="comm-features">
+          <div class="comm-feat"><div class="comm-dot"></div>Channel diskusi materi & tanya jawab</div>
+          <div class="comm-feat"><div class="comm-dot"></div>Thread progres harian bersama member lain</div>
+          <div class="comm-feat"><div class="comm-dot"></div>Update tips & tools terbaru setiap minggu</div>
+          <div class="comm-feat"><div class="comm-dot"></div>Booking konsultasi privat 1-on-1</div>
+          <div class="comm-feat"><div class="comm-dot"></div>Akses seumur hidup ke komunitas</div>
+        </div>
+      </div>
+      <div class="community-right">
+        <div class="discord-slots">
+          <div class="slot-label">Slot konsultasi privat per minggu</div>
+          <div class="slot-num">5–10</div>
+          <div class="slot-sub">sesi per minggu · 45–60 menit · via Google Meet</div>
+        </div>
+        <div class="booking-badge">Booking via channel #konsultasi-privat di Discord · Konfirmasi dalam 2 jam</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing" id="daftar">
+  <div class="container">
+    <div class="section-tag">Harga & pendaftaran</div>
+    <h2 class="section-title">Investasi Sekali, Hasilnya Selamanya</h2>
+    <p class="section-sub">Akses seumur hidup ke semua modul, bonus, dan komunitas. Tidak ada biaya tambahan.</p>
+    <div class="price-card">
+      <div class="price-badge">Harga Peluncuran</div>
+      <div class="price-main">299K</div>
+      <div class="price-period">sekali bayar · akses seumur hidup</div>
+      <div class="price-features">
+        <div class="pf-item"><div class="pf-check">✓</div>5 Modul komprehensif step by step</div>
+        <div class="pf-item"><div class="pf-check">✓</div>6 Bonus template & tools siap pakai</div>
+        <div class="pf-item"><div class="pf-check">✓</div>Akses Discord namma.idn Community</div>
+        <div class="pf-item"><div class="pf-check">✓</div>Booking konsultasi privat 1-on-1</div>
+        <div class="pf-item"><div class="pf-check">✓</div>Update materi gratis seumur hidup</div>
+        <div class="pf-item"><div class="pf-check">✓</div>Sesi live Q&A bulanan</div>
+      </div>
+      <a href="https://lynk.id/nammavisual" class="price-cta">Daftar Sekarang — Rp 299.000 →</a>
+      <p class="price-note">Pembayaran via Transfer Bank · QRIS · Kartu Kredit</p>
+    </div>
+  </div>
+</section>
+
+<!-- VOUCHER -->
+<section class="voucher-sec">
+  <div class="container">
+    <div class="voucher-box">
+      <span class="voucher-emoji">🎁</span>
+      <h2 class="voucher-title">10 Slot Akses Gratis</h2>
+      <p class="voucher-desc">Sebelum harga normal berlaku, 10 orang pertama yang memenuhi syarat mendapat akses penuh GRATIS menggunakan kode voucher khusus.</p>
+      <div class="voucher-code-wrap">
+        <div class="voucher-code-label">KODE VOUCHER</div>
+        <div class="voucher-code">NAMMA10</div>
+      </div>
+      <div class="voucher-steps">
+        <div class="vs-item"><div class="vs-num">1</div>Follow @namma.idn di Instagram</div>
+        <div class="vs-item"><div class="vs-num">2</div>Komen di postingan pengumuman: "Aku mau ikut karena [alasanmu]"</div>
+        <div class="vs-item"><div class="vs-num">3</div>DM @namma.idn dengan kata "KELAS GRATIS"</div>
+        <div class="vs-item"><div class="vs-num">4</div>10 orang terpilih akan dapat kode voucher via DM</div>
+        <div class="vs-item"><div class="vs-num">5</div>Masukkan kode saat checkout di Lynk — akses langsung aktif</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq">
+  <div class="container">
+    <div class="section-tag">Pertanyaan umum</div>
+    <h2 class="section-title">Yang Sering Ditanyakan</h2>
+    <div class="faq-list">
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">Apakah saya harus sudah jago desain atau IT?</div>
+        <div class="faq-a">Tidak sama sekali. Semua tools yang digunakan di kelas ini bisa dipelajari oleh siapa saja — bahkan yang belum pernah buat desain sekalipun. Canva dan ChatGPT sangat ramah untuk pemula.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">Berapa lama sampai bisa menghasilkan income?</div>
+        <div class="faq-a">Dengan mengikuti modul step by step, produk pertamamu bisa jadi dalam 3–7 hari. Penjualan pertama bisa terjadi di minggu pertama kalau kamu konsisten menjalankan strategi konten yang diajarkan.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">Apakah ini bisa dikerjakan sambil kerja full-time?</div>
+        <div class="faq-a">Bisa. Kelas ini dirancang untuk orang dengan waktu terbatas. Cukup 1–2 jam per hari untuk menyelesaikan modul dan mulai buat produk. Materi bisa diakses kapan saja sesuai jadwalmu.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">Apa bedanya dengan kelas online lain yang gratis di YouTube?</div>
+        <div class="faq-a">Kelas ini bukan teori umum — ini sistem step by step yang bisa langsung dipraktekkan, plus akses ke komunitas aktif dan konsultasi privat 1-on-1. Kamu tidak akan stuck sendirian kalau ada yang tidak dipahami.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">Apakah ada jaminan berhasil?</div>
+        <div class="faq-a">Tidak ada yang bisa menjamin hasil — karena hasilnya bergantung pada action yang kamu ambil. Yang aku jamin: materi ini adalah sistem yang sudah terbukti, dan aku akan ada untuk bantu kamu lewat konsultasi privat kalau kamu stuck.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final-cta">
+  <h2>Mulai Sekarang.<br><em>Bukan Nanti.</em></h2>
+  <p>Telat tau bukan berarti telat mulai. Kamu hanya butuh satu langkah kecil untuk memulai sesuatu yang bisa mengubah kondisi finansialmu.</p>
+  <a href="#daftar" class="final-btn">Iya, Saya Siap Mulai →</a>
+  <p class="final-sub">Rp 299.000 · Akses seumur hidup · Atau gratis untuk 10 orang pertama</p>
+</section>
+
+<footer>
+  <p>© 2025 namma.idn · <a href="https://instagram.com/namma.idn">@namma.idn</a> · <a href="https://lynk.id/nammavisual">lynk.id/nammavisual</a></p>
+  <p>Dibuat dengan 🤍 untuk IRT, karyawan, dan kreator Indonesia</p>
+</footer>
+
+<script>
+function toggleFaq(el){
+  const item=el.parentElement;
+  const isOpen=item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(i=>i.classList.remove('open'));
+  if(!isOpen)item.classList.add('open');
+}
+</script>
+</body>
+</html>
